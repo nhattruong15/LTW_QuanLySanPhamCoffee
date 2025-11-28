@@ -1,0 +1,61 @@
+﻿@model IEnumerable<QLQuanCafe.Models.CartItem>
+
+@{
+    ViewBag.Title = "ThanhToan";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+<div class="container py-5 mt-5">
+    <h2 class="text-center mb-4 fw-bold">Xác nhận thanh toán</h2>
+
+    <div class="card shadow-lg p-4" style="border-radius: 16px;">
+
+        <h4 class="fw-semibold mb-3">Thông tin đơn hàng</h4>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr class="text-center">
+                    <th>Sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="text-center">
+                        <td>@item.ProductName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Price.ToString("N0") ₫</td>
+                        <td>@item.PriceTotal.ToString("N0") ₫</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="text-end mt-3">
+            <h4>
+                Tổng cộng:
+                <span class="text-danger fw-bold">
+                    @Model.Sum(x => x.PriceTotal).ToString("N0") ₫
+                </span>
+            </h4>
+        </div>
+
+        <hr />
+
+        @using (Html.BeginForm("ThanhToanConfirm", "Cart", FormMethod.Post))
+        { @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-success btn-lg w-100 fw-semibold mt-2">
+                Xác nhận thanh toán
+            </button>
+        }
+
+        <a href="@Url.Action("Index", "Cart")"
+           class="btn btn-outline-dark btn-lg w-100 fw-semibold mt-3">
+            Quay lại giỏ hàng
+        </a>
+
+    </div>
+</div>

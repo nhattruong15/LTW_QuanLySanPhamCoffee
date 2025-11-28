@@ -1,0 +1,114 @@
+﻿@model List<QLQuanCafe.Models.CartItem>
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="container py-5 mt-5">
+    <h2 class="mb-4 text-center">Giỏ hàng</h2>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Message))
+    {
+        <div class="alert alert-info text-center">@ViewBag.Message</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped text-center">
+            <thead>
+                <tr>
+                    <th>Tên sản phẩm</th>
+                    <th>Số lượng</th>
+
+                    <th>Gía</th>
+
+                    <th>Tổng</th>
+                    <th>Xóa</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>
+                            <div class="input-group" style="width:120px; margin:auto;">
+                                <button class="btn btn-outline-secondary btn-minus" data-id="@item.ProductId">-</button>
+                                <input type="text" class="form-control text-center quantity-input"
+                                       value="@item.Quantity" data-id="@item.ProductId" />
+                                <button class="btn btn-outline-secondary btn-plus" data-id="@item.ProductId">+</button>
+                            </div>
+                        </td>
+                        <td>@item.Price.ToString("N0") đ</td>
+                        <td id="itemTotal-@item.ProductId">@item.PriceTotal.ToString("N0") ₫</td>
+                        <td>
+                            <button class="btn btn-danger btn-delete" data-id="@item.ProductId">X</button>
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="text-end mt-3">
+            <strong>Tổng cộng: <span id="cartTotal">@Model.Sum(x => x.Price * x.Quantity).ToString("N0") ₫</span></strong>
+        </div>
+        <div class="text-end mt-3">
+            <a href="@Url.Action("ThanhToan", "Cart")" class="btn btn-success px-4 py-2">
+                Thanh toán
+            </a>
+        </div>
+    }
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    function updateQuantity(productId, quantity) {
+        $.post("/Cart/UpdateQuantityAjax",
+            { productId: productId, quantity: quantity },
+            function (data) {
+                if (data) {
+                    // Update item total
+                    $("#itemTotal-" + productId).text(data.itemTotal.toLocaleString() + " ₫");
+
+                    // Update cart total
+                    $("#cartTotal").text(data.cartTotal.toLocaleString() + " ₫");
+                }
+            });
+    }
+
+    // Nút tăng
+    $(".btn-plus").click(function () {
+        var id = $(this).data("id");
+        var input = $(".quantity-input[data-id='" + id + "']");
+        var qty = parseInt(input.val()) + 1;
+        input.val(qty);
+        updateQuantity(id, qty);
+    });
+
+    // Nút giảm
+    $(".btn-minus").click(function () {
+        var id = $(this).data("id");
+        var input = $(".quantity-input[data-id='" + id + "']");
+        var qty = parseInt(input.val()) - 1;
+        if (qty < 1) qty = 1;
+        input.val(qty);
+        updateQuantity(id, qty);
+    });
+
+    // Gõ trực tiếp
+    $(".quantity-input").on("change", function () {
+        var id = $(this).data("id");
+        var qty = parseInt($(this).val());
+        if (qty < 1) qty = 1;
+        $(this).val(qty);
+        updateQuantity(id, qty);
+    });
+    $(".btn-delete").click(function () {
+        var id = $(this).data("id");
+
+        $.post("/Cart/DeleteItemAjax", { productId: id }, function (data) {
+            if (data.success) {
+                location.reload(); // reload lại giỏ hàng
+            }
+        });
+    });
+</script>

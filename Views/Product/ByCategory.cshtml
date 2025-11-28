@@ -1,0 +1,44 @@
+﻿@model IEnumerable<QLQuanCafe.Models.Product>
+
+@{
+    ViewBag.Title = "ByCategory";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+<div style="background-color:black" >
+    <div class="container pt-4">
+        <div class="text-center mb-5 mt-5">
+            <h1 class="fw-bold text-white pt-5">@ViewBag.CategoryName</h1>
+        </div>
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card shadow-sm border-0 rounded-4 h-100 product-card hover-shadow">
+                        <img src="~/Content/@item.image" class="card-img-top rounded-top-4" alt="@item.productName" style="height:200px; object-fit:cover;" />
+
+                        <div class="card-body text-center">
+                            <h3 class="card-title fw-bold text-dark mb-2">@item.productName</h3>
+
+                            <p class="text-coffee fw-semibold">@item.price.ToString("N0") ₫</p>
+
+                            <p class="text-muted small">@item.productDescription.Substring(0, Math.Min(60, item.productDescription.Length))...</p>
+
+                            <a href="@Url.Action("Detail", "Product", new { id = item.productId })"
+                               class="btn btn-coffee mt-2 px-4 py-2 rounded-pill">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="text-center pt-4 container">
+        <h1 class="fw-bold text-white py-2">☕ Loại Cà Phê</h1>
+        @Html.Action("CategoryList", "Category")
+    </div>
+</div>
+
+   
+
+

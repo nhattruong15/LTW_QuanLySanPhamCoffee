@@ -1,0 +1,134 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+@if (TempData["ThanhCong"] != null)
+{
+    <script>
+        Swal.fire({
+            title: 'Thành công!',
+            text: '@TempData["ThanhCong"]',
+            icon: 'success',
+            confirmButtonText: 'OK'
+        });
+    </script>
+}
+<section class="home-banner text-black text-white  d-flex align-items-center justify-content-center">
+    <div>
+        <h1 class="display-4 fw-bold mb-3 text-center">Cà Phê Đậm Đà Hương Vị</h1>
+        <p class="lead fst-italic text-center">Chất Lượng Là Niềm Tự Hào – Cà Phê Cho Mọi Giây Phút Thưởng Thức</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row align-items-center pt-5">
+        <div class="col-md-6 hero-text">
+            <h1 style="color: black;font-weight:900; font-size:40px">Cà Phê Nguyên Chất</h1>
+            <p>
+                <b>Chúng tôi chỉ sử dụng những hạt cà phê chọn lọc từ nông trại uy tín, rang xay thủ công để giữ trọn hương thơm và vị đậm đà. Mỗi ly cà phê là kết tinh của chất lượng, sự tận tâm và đam mê, mang đến trải nghiệm thưởng thức hoàn hảo.</b>
+            </p>
+            <div class="mt-4 justify-content-center">
+                <a href="#" class="btn btn-custom btn-outline">GHÉ XEM</a>
+            </div>
+        </div>
+        <div class="col-md-6 hero-img text-center">
+            <img src="~/Content/images/banner.jpg" style="width:100%" alt="Vi cá">
+        </div>
+    </div>
+</section>
+<div class="container-fluid mt-5" style="background-color:black">
+    <h2 class=" gold-text text-center mb-4 pt-4" style="color:#D4AF37; font-weight:700;">Danh Mục Cà Phê</h2>
+    @Html.Action("CategoryList", "Category")
+</div>
+<div id="aboutus" class="mt-5">
+    <section class="py-5 container">
+        <div class="row align-items-center">
+            <div class="col-md-6 hero-img text-center">
+                <img src="~/Content/images/about.jpg" style="width:100%" alt="Vi cá">
+            </div>
+            <div class="col-md-6 hero-text px-5">
+
+
+                <div id="vechungtoi" class="mt-4 justify-content-center">
+                    <em class="gold-text mb-5" style="color: #D4AF37;">ABOUT US</em>
+                    <h1 class="gold-text my-3">DNT COFFEE</h1>
+                    <p>
+                        <strong>Mỗi hạt cà phê</strong> được chọn lọc kỹ lưỡng, rang xay thủ công để giữ trọn hương thơm và vị đậm đà, mang đến trải nghiệm chuẩn quán ngay tại nhà.<hr />
+                        Khám phá bí quyết pha chế và rang xay thông qua hướng dẫn chi tiết hoặc các workshop trực tuyến, dù ở nhà vẫn trải nghiệm nghệ thuật cà phê. , được chế biến tỉ mỉ để giữ trọn vị ngon và giá trị cho sức khỏe.<hr />
+
+                        Chứa chất chống oxy hóa tự nhiên, cà phê hỗ trợ tuần hoàn, tăng sức đề kháng và cải thiện tinh thần, vừa thưởng thức vừa bảo vệ cơ thể.<hr />
+
+                        <strong>  Cà phê </strong> giúp tỉnh táo, nâng cao khả năng tập trung và hiệu quả công việc, là “người bạn đồng hành” tuyệt vời mỗi sáng hoặc trong giờ làm việc.
+                    </p>
+                    <a href="#" class="btn btn-custom btn-outline">XEM THÊM</a>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+<div id="news" class="mt-5">
+    <section class="py-5 container">
+
+        <div class="row align-items-center mb-5">
+            <div class="col-md-6 hero-text px-5">
+                <em class="gold-text" style="color: #D4AF37;">SPECIAL OFFERS & EVENTS</em>
+                <h1 class="my-3 gold-text">SỰ KIỆN & ƯU ĐÃI HẤP DẪN</h1>
+                <p>
+                    <strong>Acoustic Night – Đêm Nhạc Cà Phê Mỗi Thứ 7</strong>.
+                    <br><br>
+                    Mỗi tối thứ 7 hàng tuần, cùng hòa mình vào không gian âm nhạc mộc mạc với các ban nhạc trẻ.
+                    Thưởng thức cà phê, lắng nghe giai điệu và cảm nhận trọn vẹn “vị cà phê – vị cuộc sống".
+                </p>
+                <a href="#" class="btn btn-custom btn-outline mb-3">XEM THÊM</a>
+            </div>
+
+            <div class="col-md-6 hero-img text-center">
+                <img src="~/Content/images/specialoffer.jpg" class="img-fluid rounded-3 shadow" alt="Tin tức nổi bật">
+            </div>
+        </div>
+
+        <div class="news-list">
+            <div class="news-item d-flex align-items-center mb-4">
+                <img src="~/Content/images/logo.jpg" alt="Tin 1" class="news-thumb">
+                <a class="nav-link" href="@Url.Action("Index","Home")">
+                    <div class="ms-3">
+                        <h5 class="text-gold mb-1">Workshop Rang Xay Thủ Công – Tự Tay Làm Barista</h5>
+                        <p class="mb-0 text-light">
+                            Đăng ký tham gia workshop cuối tháng để học cách rang, xay và pha chế cà phê từ hạt Arabica & Robusta nguyên chất.
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="news-item d-flex align-items-center mb-4">
+                <img src="~/Content/images/logo.jpg" alt="Tin 2" class="news-thumb">
+                <a class="nav-link" href="@Url.Action("Index","Home")">
+
+                    <div class="ms-3">
+                        <h5 class="text-gold mb-1">Mua Combo – Nhận Ngay Voucher Online</h5>
+                        <p class="mb-0 text-light">
+                            Khi mua combo 3 ly cà phê bất kỳ, bạn sẽ được tặng voucher 30k cho lần đặt hàng kế tiếp qua website hoặc app.
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="news-item d-flex align-items-center">
+
+                <img src="~/Content/images/logo.jpg" alt="Tin 3" class="news-thumb">
+                <a class="nav-link" href="@Url.Action("Index","Home")">
+
+                    <div class="ms-3">
+                        <h5 class="text-gold mb-1">Ưu đãi khách hàng thân thiết</h5>
+                        <p class="mb-0 text-light">
+                            Giảm 20% cho khách hàng thành viên trong tháng khai trương và nhiều phần quà hấp dẫn khác.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </section>
+</div>

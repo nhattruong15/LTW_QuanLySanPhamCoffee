@@ -1,0 +1,55 @@
+﻿@model IEnumerable<QLQuanCafe.Models.Product>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+
+<div style="background-color:black" class="mt-5">
+    <div class="container pt-4">
+        <div class="text-center mb-5 pt-4">
+            <h1 class="fw-bold text-white py-2">☕ Loại Cà Phê</h1>
+            @Html.Action("CategoryList", "Category")
+        </div>
+        <div class="text-center mb-5 pt-5">
+            @using (Html.BeginForm("Index", "Product", FormMethod.Get))
+            {
+
+                <div class="input-group my-3">
+                    <input type="search" class="form-control rounded" placeholder="Nhập tên sản phẩm" name="search" aria-label="Search" aria-describedby="search-addon" />
+                    <button type="submit" class="btn btn-outline-primary" data-mdb-ripple-init>search</button>
+                </div>
+            }
+            <h1 class="fw-bold text-white">☕ Danh Sách Sản Phẩm Cà Phê</h1>
+            <p class="text-white">Khám phá hương vị cà phê đặc trưng – tinh tế, đậm đà, và đầy cảm xúc.</p>
+            <a href="@Url.Action("Index", "Product")"
+               class="btn btn-primary">Xem tất cả sản phẩm</a>
+            }
+        </div>
+        
+        <div class="row g-4 pb-5">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card shadow-sm border-0 rounded-4 h-100 product-card hover-shadow">
+                        <img src="~/Content/@item.image" class="card-img-top rounded-top-4" alt="@item.productName" style="height:200px; object-fit:cover;" />
+
+                        <div class="card-body text-center">
+                            <h4 class="card-title fw-bold text-dark mb-2">@item.productName</h4>
+
+                            <p class="text-coffee fw-semibold">@item.price.ToString("N0") ₫</p>
+
+                            <p class="text-muted small">@item.productDescription.Substring(0, Math.Min(60, item.productDescription.Length))...</p>
+
+                            <a href="@Url.Action("Detail", "Product", new { id = item.productId })"
+                               class="btn btn-coffee mt-2 px-4 py-2 rounded-pill">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

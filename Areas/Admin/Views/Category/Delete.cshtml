@@ -1,0 +1,35 @@
+﻿@model QLQuanCafe.Models.Category
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage.cshtml";
+}
+
+<h2>Delete</h2>
+
+<div class="container mt-5 py-5">
+    <div class="card shadow-lg border-0 mt-5">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">Xác nhận xóa loại sản phẩm</h4>
+        </div>
+        <div class="card-body">
+         
+            <hr />
+
+            <dl class="row">
+                <dt class="col-sm-3">Tên loại sản phẩm</dt>
+                <dd class="col-sm-9">@Model.categoryName</dd>
+
+                <dt class="col-sm-3">Mô tả</dt>
+                <dd class="col-sm-9">@Model.categoryDescription</dd>
+                         
+            </dl>
+
+            <form method="post" action="@Url.Action("Delete2", "Category", new { id = Model.categoryId, area = "Admin" })">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger px-4">Xóa</button>
+                <a href="@Url.Action("Index", "Category", new { area = "Admin" })" class="btn btn-secondary px-4 ms-2">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,105 @@
+﻿@model QLQuanCafe.Models.RegisterViewModel
+
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="d-flex justify-content-center align-items-center mt-5 py-5" style="min-height: 95vh;">
+    <div class="card shadow-lg p-4" style="width: 450px; border-radius: 18px;">
+
+        <h3 class="text-center fw-bold mb-4">Tạo tài khoản</h3>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center">@ViewBag.Error</div>
+        }
+
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tên đăng nhập</label>
+                @Html.TextBoxFor(m => m.Name, new
+                {
+                    @class = "form-control form-control-lg",
+                    placeholder = "Nhập tên đăng nhập"
+                })
+                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger d-block" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Mật khẩu</label>
+                @Html.PasswordFor(m => m.Password, new
+                {
+                    @class = "form-control form-control-lg",
+                    placeholder = "Nhập mật khẩu"
+                })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger d-block" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Xác nhận mật khẩu</label>
+                @Html.PasswordFor(m => m.ConfirmPassword, new
+                {
+                    @class = "form-control form-control-lg",
+                    placeholder = "Nhập lại mật khẩu"
+                })
+                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger d-block" })
+            </div>
+
+            <hr />
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Họ và tên</label>
+                @Html.TextBoxFor(m => m.customerName, new
+                {
+                    @class = "form-control",
+                    placeholder = "Nhập họ tên"
+                })
+                @Html.ValidationMessageFor(m => m.customerName, "", new { @class = "text-danger d-block" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Số điện thoại</label>
+                @Html.TextBoxFor(m => m.customerPhone, new
+                {
+                    @class = "form-control",
+                    placeholder = "Nhập số điện thoại"
+                })
+                @Html.ValidationMessageFor(m => m.customerPhone, "", new { @class = "text-danger d-block" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Email</label>
+                @Html.TextBoxFor(m => m.customerEmail, new
+                {
+                    @class = "form-control",
+                    placeholder = "Nhập email"
+                })
+                @Html.ValidationMessageFor(m => m.customerEmail, "", new { @class = "text-danger d-block" })
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Địa chỉ</label>
+                @Html.TextBoxFor(m => m.address, new
+                {
+                    @class = "form-control",
+                    placeholder = "Nhập địa chỉ"
+                })
+                @Html.ValidationMessageFor(m => m.address, "", new { @class = "text-danger d-block" })
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-pill">
+                Đăng ký
+            </button>
+
+            <a href="@Url.Action("Login", "Account")"
+               class="btn btn-outline-dark w-100 py-2 fw-semibold rounded-pill mt-3">
+                Quay lại đăng nhập
+            </a>
+        }
+    </div>
+</div>
+

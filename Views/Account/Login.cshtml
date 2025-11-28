@@ -1,0 +1,55 @@
+﻿@model QLQuanCafe.Models.LoginViewModel
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="d-flex justify-content-center align-items-center mt-5" style="min-height: 90vh;">
+    <div class="card shadow-lg p-4" style="width: 420px; border-radius: 18px;">
+
+        <h3 class="text-center fw-bold mb-4">Đăng nhập</h3>
+
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Name, "Tên đăng nhập", new { @class = "form-label fw-semibold" })
+                @Html.TextBoxFor(m => m.Name, new
+                {
+                    @class = "form-control form-control-lg",
+                    placeholder = "Nhập tên đăng nhập"
+                })
+                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger mt-1 d-block" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.password, "Mật khẩu", new { @class = "form-label fw-semibold" })
+                @Html.PasswordFor(m => m.password, new
+                {
+                    @class = "form-control form-control-lg",
+                    placeholder = "Nhập mật khẩu"
+                })
+                @Html.ValidationMessageFor(m => m.password, "", new { @class = "text-danger mt-1 d-block" })
+            </div>
+
+
+
+
+
+            <button type="submit" class="btn btn-dark w-100 py-2 fw-semibold rounded-pill">
+                Đăng nhập
+            </button>
+
+            <a href="@Url.Action("Register", "Account")"
+               class="btn btn-outline-primary w-100 py-2 fw-semibold rounded-pill mt-3">
+                Tạo tài khoản mới
+            </a>
+        }
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger py-2 mt-3">@ViewBag.Error</div>;
+        }
+    </div>
+   
+</div>

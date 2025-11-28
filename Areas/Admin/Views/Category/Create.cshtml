@@ -1,0 +1,39 @@
+﻿@model QLQuanCafe.Models.Category
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage.cshtml";
+}
+
+<h2>Create</h2>
+<div class="container mt-4 py-5">
+    <h2 class="text-center mb-4">Thêm loại sản phẩm mới</h2>
+    @using (Html.BeginForm("Create", "Category", FormMethod.Post, new { enctype = "multipart/form-data", @class = "needs-validation", novalidate = "novalidate" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <h4>Tên loại sản phẩm</h4>
+            @Html.TextBoxFor(m => m.categoryName, new { @class = "form-control", placeholder = "Nhập tên sản phẩm" })
+            @Html.ValidationMessageFor(m => m.categoryName, "", new { @class = "text-danger" })
+        </div>
+        <div class="mb-3">
+            <h4>Mô tả</h4>
+            @Html.TextAreaFor(m => m.categoryDescription, new { @class = "form-control", rows = 3, placeholder = "Nhập mô tả sản phẩm" })
+            @Html.ValidationMessageFor(m => m.categoryDescription, "", new { @class = "text-danger" })
+        </div>
+        
+       
+        <div class="mb-3">
+            @Html.LabelFor(m => m.categoryImage, "Hình ảnh", new { @class = "form-label" })
+            <input type="file" name="imageFile" class="form-control" accept="image/*" required />
+            <span class="text-muted">hãy nhập ảnh</span>
+        </div>
+        <button type="submit" class="btn btn-success">
+          Thêm sản phẩm
+        </button>
+        <a href="@Url.Action("Index", "Product", new { area = "Admin" })" class="btn btn-secondary ms-2">
+            Quay lại
+        </a>
+    }
+</div>
+

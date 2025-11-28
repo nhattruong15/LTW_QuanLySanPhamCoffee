@@ -1,0 +1,46 @@
+﻿@model QLQuanCafe.Models.Product
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage.cshtml";
+}
+
+<div class="container py-4 mt-5">
+    <h2 class="mb-4 text-center">Chi tiết sản phẩm</h2>
+
+    <div class="row">
+        <div class="col-md-4 text-center mb-3">
+            <img src="~/Content/@Model.image" class="img-fluid rounded shadow-sm" alt="@Model.productName" style="max-height: 300px; object-fit: cover;">
+        </div>
+
+        <div class="col-md-8">
+            <dl class="row">
+                <dt class="col-sm-4">Tên sản phẩm</dt>
+                <dd class="col-sm-8">@Model.productName</dd>
+
+                <dt class="col-sm-4">Mô tả</dt>
+                <dd class="col-sm-8">@Model.productDescription</dd>
+
+                <dt class="col-sm-4">Giá</dt>
+                <dd class="col-sm-8 text-danger fw-bold">@Model.price.ToString("N0") ₫</dd>
+
+                <dt class="col-sm-4">Số lượng</dt>
+                <dd class="col-sm-8">@Model.quantity</dd>
+                <dt class="col-sm-4">Loại sản phẩm</dt>
+                <dd class="col-sm-8">@Model.category.categoryName</dd>
+                <dt class="col-sm-4">Trạng thái</dt>
+                <dd class="col-sm-8">@Model.status</dd>
+
+            </dl>
+
+            <div class="mt-4">
+                <a href="@Url.Action("Edit", "Product", new { id = Model.productId, area = "Admin" })" class="btn btn-primary me-2">
+                    <i class="bi bi-pencil-square"></i> Chỉnh sửa
+                </a>
+                <a href="@Url.Action("Index", "Product", new { area = "Admin" })" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Quay lại
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+﻿@model QLQuanCafe.Models.Product
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage.cshtml";
+}
+
+<div class="container mt-5 py-5">
+    <div class="card shadow-lg border-0 mt-5">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">Xác nhận xóa sản phẩm</h4>
+        </div>
+        <div class="card-body">
+            <p class="lead">Bạn có chắc muốn xóa sản phẩm sau không?</p>
+            <hr />
+
+            <dl class="row">
+                <dt class="col-sm-3">Tên sản phẩm</dt>
+                <dd class="col-sm-9">@Model.productName</dd>
+
+                <dt class="col-sm-3">Mô tả</dt>
+                <dd class="col-sm-9">@Model.productDescription</dd>
+
+                <dt class="col-sm-3">Giá</dt>
+                <dd class="col-sm-9 text-danger fw-bold">@Model.price.ToString("N0") ₫</dd>
+
+                <dt class="col-sm-3">Loại</dt>
+                <dd class="col-sm-9">@Model.category.categoryName</dd>
+
+                <dt class="col-sm-3">Trạng thái</dt>
+                <dd class="col-sm-9">@Model.status</dd>
+
+                <dt class="col-sm-3">Số lượng</dt>
+                <dd class="col-sm-9">@Model.quantity</dd>
+            </dl>
+
+            <form method="post" action="@Url.Action("Delete2", "Product", new { id = Model.productId, area = "Admin" })">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger px-4">Xóa</button>
+                <a href="@Url.Action("Index", "Product", new { area = "Admin" })" class="btn btn-secondary px-4 ms-2">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>
